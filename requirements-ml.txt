@@ -1,0 +1,5 @@
+# Everything in requirements.txt plus PyTorch for the learning stage.
+# The evaluator runs controllers with CPU PyTorch 2.7.1, so train and test with the same version.
+# Run from the repository root:  pip install -r requirements-ml.txt
+-r requirements.txt
+torch==2.7.1

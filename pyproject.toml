@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hill-climb-racing-env"
+version = "0.1.0"
+authors = [
+    { name = "Alex Zheng" },
+]
+description = "A Gymnasium reinforcement learning environment for Hill Climb Racing"
+readme = "README.md"
+license = "GPL-3.0-only"
+requires-python = ">=3.10,<3.14"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Intended Audience :: Science/Research",
+]
+dependencies = [
+    "gymnasium>=0.26",
+    "pygame>=2.0",
+    "Box2D>=2.3.10",
+    "numpy",
+]
+
+[project.optional-dependencies]
+train = ["stable-baselines3>=2.0"]
+test = ["pytest>=8.0"]
+all = ["hill-climb-racing-env[train,test]"]
+
+[project.scripts]
+hill-climb-play = "hill_racing_env.envs.hill_racing_human:main"
+hill-climb-lab = "hill_racing_env.sandbox.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/alexzh3/hillclimbracing"
+Issues = "https://github.com/alexzh3/hillclimbracing/issues"
+
+[tool.setuptools.packages.find]
+include = ["hill_racing_env*", "student_maps"]
+
+[tool.setuptools.package-data]
+"hill_racing_env.envs" = ["pictures/*.png", "baseline_models/*.zip"]
+"student_maps" = ["*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

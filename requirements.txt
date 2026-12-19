@@ -1,0 +1,4 @@
+# Simulator, CLI (`hill-climb-lab`) and tests. No C compiler or SWIG needed.
+# Python 3.10-3.13 (3.12 recommended: the evaluator uses 3.12).
+# Run from the repository root:  pip install -r requirements.txt
+-e .[test]
